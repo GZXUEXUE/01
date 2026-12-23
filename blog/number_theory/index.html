@@ -19,59 +19,60 @@
   a { color: #2563eb; text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  /* 洛谷风格折叠框：展开后整体浅色背景 */
+  /* 折叠框 */
   details.lg-collapse {
     margin: 1em 0;
     border-left: 4px solid #337ab7;
-    background: #f0f7ff;
-    border-radius: 0 4px 4px 0;
+    background: #f7fbff;
+    border-radius: 0 3px 3px 0;
     overflow: hidden;
   }
   details.lg-collapse.success {
     border-left-color: #5cb85c;
-    background: #f1fbf4;
+    background: #f7fdf8;
   }
   details.lg-collapse > summary {
     position: relative;
     display: block;
     cursor: pointer;
     list-style: none;
-    padding: .45em 1.8em .45em 2.3em;
+    padding: .45em 1.8em .45em 2.35em;
     font-weight: 600;
     color: #337ab7;
-    background: #f0f7ff;
+    background: inherit;
     user-select: none;
   }
   details.lg-collapse.success > summary {
     color: #5cb85c;
-    background: #f1fbf4;
   }
   details.lg-collapse > summary::-webkit-details-marker { display: none; }
+
   details.lg-collapse > summary::before {
     position: absolute;
     left: .55em;
     top: 50%;
     transform: translateY(-50%);
-    width: 1.25em;
-    height: 1.25em;
+    width: 1.22em;
+    height: 1.22em;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: .82em;
-    font-weight: 700;
+    font-size: .86em;
+    font-weight: 800;
+    font-family: Arial, Helvetica, "Noto Sans", sans-serif;
+    font-style: normal;
+    line-height: 1;
     color: #fff;
     background: #337ab7;
     content: "i";
-    font-family: Georgia, serif;
-    font-style: italic;
   }
+
   details.lg-collapse.success > summary::before {
-    content: "✓";
-    background: #5cb85c;
-    font-family: inherit;
-    font-style: normal;
+    content: "";
+    background: #5cb85c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / 68% no-repeat;
   }
+
   details.lg-collapse > summary::after {
     content: "▸";
     position: absolute;
@@ -86,11 +87,11 @@
     transform: translateY(-50%) rotate(90deg);
   }
   details.lg-collapse > .collapse-body {
-    padding: .55em .9em .8em 2.3em;
+    padding: .55em .9em .8em 2.35em;
     background: inherit;
   }
 
-  /* Tuack 风格：上下粗黑线，表头粗黑线，列间细灰竖线，无内部横线 */
+  /* Tuack 表格 */
   table.tuack-table {
     border-collapse: collapse;
     width: 100%;
@@ -103,6 +104,7 @@
   table.tuack-table td {
     border: none;
     border-left: 1px solid #d0d0d0;
+    border-bottom: 1px solid #d0d0d0;
     padding: .45em .75em;
     text-align: center;
     vertical-align: middle;
@@ -114,6 +116,9 @@
   table.tuack-table thead th {
     border-bottom: 2px solid #000;
     font-weight: 600;
+  }
+  table.tuack-table tbody tr:last-child td {
+    border-bottom: none;
   }
   table.tuack-table th:nth-child(-n+3),
   table.tuack-table td:nth-child(-n+3) {
@@ -129,15 +134,13 @@
   img { max-width: 100%; }
   .tbd { color: #888; font-style: italic; }
 
-  /* 去掉任何滚动条/拖动条 */
   .math-display {
     margin: .8em 0;
     overflow: visible !important;
     max-height: none !important;
   }
-  .math-display mjx-container,
-  mjx-container[jax="CHTML"],
-  mjx-container[jax="SVG"] {
+  .katex-display,
+  .math-display .katex {
     overflow: visible !important;
     max-height: none !important;
   }
@@ -151,33 +154,33 @@
 
 <h2>逆元</h2>
 
-<p>给定 \(x\)，若 \(xy \equiv 1 \pmod p\) 成立，则称 \(y\) 是 \(x\) 模 \(p\) 意义下的逆元。</p>
+<p>给定 $x$，若 $xy \equiv 1 \pmod p$ 成立，则称 $y$ 是 $x$ 模 $p$ 意义下的逆元。</p>
 
-<p>存在 \(x\) 模 \(p\) 意义下的逆元，当且仅当 \(\gcd(x,p) = 1\)。此时逆元是唯一的。</p>
+<p>存在 $x$ 模 $p$ 意义下的逆元，当且仅当 $\gcd(x,p) = 1$。此时逆元是唯一的。</p>
 
 <h3>费马小定理</h3>
 
-<p>若 \(p\) 是质数且 \(p \nmid x\)，则 \(x^{p-1} \equiv 1 \pmod p\)。</p>
+<p>若 $p$ 是质数且 $p \nmid x$，则 $x^{p-1} \equiv 1 \pmod p$。</p>
 
-<p>因此 \(x^{-1} \equiv x^{p-2} \pmod p\)，即 \(x^{p-2} \bmod p\) 是 \(x\) 在模 \(p\) 意义下的逆元。</p>
+<p>因此 $x^{-1} \equiv x^{p-2} \pmod p$，即 $x^{p-2} \bmod p$ 是 $x$ 在模 $p$ 意义下的逆元。</p>
 
 <details class="lg-collapse info">
   <summary>证明</summary>
   <div class="collapse-body">
-    <p>由于 \(p\) 是质数且 \(p \nmid x\)，因此 \(x, 2x, 3x, \dots, (p-1)x\) 都不是 \(p\) 的倍数，即它们对 \(p\) 取模都非 \(0\)。</p>
+    <p>由于 $p$ 是质数且 $p \nmid x$，因此 $x, 2x, 3x, \dots, (p-1)x$ 都不是 $p$ 的倍数，即它们对 $p$ 取模都非 $0$。</p>
     <p>接下来利用反证法。<br>
-    假设它们中有两个数对 \(p\) 取模的值相同，即存在 \(1 \le i &lt; j &lt; p\) 使得 \(ix \equiv jx \pmod p\)。<br>
-    因此由 \(\gcd(x,p) = 1\) 约去 \(x\) 后有 \(p \mid (j - i)\)，但 \(1 \le j - i \le p - 2\)，矛盾。<br>
-    所以，\(x, 2x, 3x, \dots, (p-1)x\) 对 \(p\) 取模的值两两不同。</p>
-    <p>综上所述，\(x, 2x, 3x, \dots, (p-1)x\) 对 \(p\) 取模的值恰是 \(1, 2, 3, \dots, p-1\) 的一个排列。</p>
-    <p>把该排列的元素全部乘起来，就是 \(x^{p-1}(p-1)!\)，而在模 \(p\) 意义下，该排列的元素全部乘起来就是 \((p-1)!\)，因此 \(x^{p-1}(p-1)! \equiv (p-1)! \pmod p\)，由 \(\gcd((p-1)!,p) = 1\)，有 \(x^{p-1} \equiv 1 \pmod p\)。得证。</p>
+    假设它们中有两个数对 $p$ 取模的值相同，即存在 $1 \le i &lt; j &lt; p$ 使得 $ix \equiv jx \pmod p$。<br>
+    因此由 $\gcd(x,p) = 1$ 约去 $x$ 后有 $p \mid (j - i)$，但 $1 \le j - i \le p - 2$，矛盾。<br>
+    所以，$x, 2x, 3x, \dots, (p-1)x$ 对 $p$ 取模的值两两不同。</p>
+    <p>综上所述，$x, 2x, 3x, \dots, (p-1)x$ 对 $p$ 取模的值恰是 $1, 2, 3, \dots, p-1$ 的一个排列。</p>
+    <p>把该排列的元素全部乘起来，就是 $x^{p-1}(p-1)!$，而在模 $p$ 意义下，该排列的元素全部乘起来就是 $(p-1)!$，因此 $x^{p-1}(p-1)! \equiv (p-1)! \pmod p$，由 $\gcd((p-1)!,p) = 1$，有 $x^{p-1} \equiv 1 \pmod p$。得证。</p>
   </div>
 </details>
 
-<h3>\(O(n)\) 求出 \([1,n]\) 的逆元</h3>
+<h3>$O(n)$ 求出 $[1,n]$ 的逆元</h3>
 <p class="tbd">- TBD -</p>
 
-<h3>\(O(n + \log p)\) 求出 \(a_1, a_2, a_3, \dots, a_n\) 的逆元</h3>
+<h3>$O(n + \log p)$ 求出 $a_1, a_2, a_3, \dots, a_n$ 的逆元</h3>
 <p class="tbd">- TBD -</p>
 
 <h2>计数与排列组合</h2>
@@ -187,73 +190,73 @@
 分步完成，总方案数为各步方案数相乘。</p>
 
 <h3>排列组合</h3>
-<p>\(P_n^m\) 即 \(A_n^m\) 表示从 \(n\) 个互不相同的元素中选 \(m\) 个，并排列顺序；<br>
-\(C_n^m\) 即 \(\binom{n}{m}\) 表示从 \(n\) 个互不相同的元素中选 \(m\) 个，不看顺序。</p>
+<p>$P_n^m$ 即 $A_n^m$ 表示从 $n$ 个互不相同的元素中选 $m$ 个，并排列顺序；<br>
+$C_n^m$ 即 $\binom{n}{m}$ 表示从 $n$ 个互不相同的元素中选 $m$ 个，不看顺序。</p>
 
-<p>由它们的定义，可以知道 \(A_n^m = \frac{n!}{(n-m)!}\)，\(\binom{n}{m} = \frac{n!}{m!(n-m)!}\) 且 \(\binom{n}{0} = 1\)。</p>
+<p>由它们的定义，可以知道 $A_n^m = \frac{n!}{(n-m)!}$，$\binom{n}{m} = \frac{n!}{m!(n-m)!}$ 且 $\binom{n}{0} = 1$。</p>
 
 <details class="lg-collapse info">
-  <summary>组合数的性质 1：\(\binom{n}{m} = \binom{n}{n - m}\)</summary>
+  <summary>组合数的性质 1：$\binom{n}{m} = \binom{n}{n - m}$</summary>
   <div class="collapse-body">
-    <p>从 \(n\) 个里面选出 \(m\) 个，等价于从 \(n\) 个里面选出不选的 \(n - m\) 个。</p>
+    <p>从 $n$ 个里面选出 $m$ 个，等价于从 $n$ 个里面选出不选的 $n - m$ 个。</p>
   </div>
 </details>
 
 <details class="lg-collapse info">
-  <summary>组合数的性质 2：\(\binom{n}{m} = \binom{n - 1}{m - 1} + \binom{n - 1}{m}\)</summary>
+  <summary>组合数的性质 2：$\binom{n}{m} = \binom{n - 1}{m - 1} + \binom{n - 1}{m}$</summary>
   <div class="collapse-body">
-    <p>拆为两种情况。若选择第 \(n\) 个，则要从剩余的 \(n - 1\) 个中再选择 \(m - 1\) 个；若不选择第 \(n\) 个，则要从剩余的 \(n - 1\) 个中再选择 \(m\) 个。</p>
+    <p>拆为两种情况。若选择第 $n$ 个，则要从剩余的 $n - 1$ 个中再选择 $m - 1$ 个；若不选择第 $n$ 个，则要从剩余的 $n - 1$ 个中再选择 $m$ 个。</p>
     <p>因此，利用杨辉三角就可以递推求出组合数。</p>
   </div>
 </details>
 
 <details class="lg-collapse info">
-  <summary>组合数的性质 3：\(\sum\limits_{i=0}^{n}\binom{n}{i} = 2^n\)</summary>
+  <summary>组合数的性质 3：$\sum\limits_{i=0}^{n}\binom{n}{i} = 2^n$</summary>
   <div class="collapse-body">
-    <p>每个元素都有选与不选两个状态，共 \(2^n\) 种。把这些选法按照选出的元素个数分类，就是 \(\sum\limits_{i=0}^{n}\binom{n}{i}\)。</p>
+    <p>每个元素都有选与不选两个状态，共 $2^n$ 种。把这些选法按照选出的元素个数分类，就是 $\sum\limits_{i=0}^{n}\binom{n}{i}$。</p>
   </div>
 </details>
 
 <h3>组合数对质数取模的预处理</h3>
-<p>杨辉三角预处理参见上文组合数的性质 2，时间复杂度 \(O(n^2)\)。</p>
+<p>杨辉三角预处理参见上文组合数的性质 2，时间复杂度 $O(n^2)$。</p>
 
-<p>接下来是线性预处理方法。注意此处要求 \(n &lt; p\)。</p>
+<p>接下来是线性预处理方法。注意此处要求 $n &lt; p$。</p>
 
-<p>由组合数的定义，容易想到要预处理阶乘及其模 \(p\) 意义下的逆元。</p>
+<p>由组合数的定义，容易想到要预处理阶乘及其模 $p$ 意义下的逆元。</p>
 
-<p>阶乘的递推式不难想出，即 \(\operatorname{fac}_i = (\operatorname{fac}_{i-1} \times i) \bmod p\)。</p>
+<p>阶乘的递推式不难想出，即 $\operatorname{fac}_i = (\operatorname{fac}_{i-1} \times i) \bmod p$。</p>
 
-<p>接下来考虑阶乘逆元的递推式。利用费马小定理，易有 \(\operatorname{ifac}_n = \operatorname{fac}_n^{\,p-2} \bmod p\)。注意到 \(\frac{1}{(i-1)!} = \frac{i}{i!}\)，因此 \(\operatorname{ifac}_{i-1} = (\operatorname{ifac}_i \times i) \bmod p\)。</p>
+<p>接下来考虑阶乘逆元的递推式。利用费马小定理，易有 $\operatorname{ifac}_n = \operatorname{fac}_n^{\,p-2} \bmod p$。注意到 $\frac{1}{(i-1)!} = \frac{i}{i!}$，因此 $\operatorname{ifac}_{i-1} = (\operatorname{ifac}_i \times i) \bmod p$。</p>
 
 <h3>圆排列</h3>
-<p>\(n\) 个互不相同的元素排成一圈，旋转后相同的算同一种排列。</p>
+<p>$n$ 个互不相同的元素排成一圈，旋转后相同的算同一种排列。</p>
 
-<p>线性排列有 \(n!\) 种，而每个圆排列对应 \(n\) 个线性排列（从不同位置切开），所以圆排列方案数为 \(\frac{n!}{n}\)，即 \((n - 1)!\)。</p>
+<p>线性排列有 $n!$ 种，而每个圆排列对应 $n$ 个线性排列（从不同位置切开），所以圆排列方案数为 $\frac{n!}{n}$，即 $(n - 1)!$。</p>
 
 <h3>完全错排</h3>
-<p>有 \(n\) 封信，每封信都不能放进自己的信封，记放信方案数为 \(d_n\)。</p>
+<p>有 $n$ 封信，每封信都不能放进自己的信封，记放信方案数为 $d_n$。</p>
 
-<p>考虑第 \(n\) 封信，它不能放进第 \(n\) 个信封，所以有 \(n - 1\) 个位置可选。假设它放进了第 \(k\) 个信封，我们分类讨论。<br>
-若是第 \(k\) 封信与第 \(n\) 封信互换，则剩余 \(n - 2\) 封信完全错排，方案数为 \(d_{n-2}\)；<br>
-若第 \(k\) 封信不放进第 \(n\) 个信封，则相当于第 \(n\) 封信放第 \(k\) 个信封，第 \(k\) 封信不能放在第 \(n\) 个信封（重新对应禁放的信封），因此第 \(k\) 封以及剩余的 \(n - 2\) 封信一起错排，方案数为 \(d_{n-1}\)。</p>
+<p>考虑第 $n$ 封信，它不能放进第 $n$ 个信封，所以有 $n - 1$ 个位置可选。假设它放进了第 $k$ 个信封，我们分类讨论。<br>
+若是第 $k$ 封信与第 $n$ 封信互换，则剩余 $n - 2$ 封信完全错排，方案数为 $d_{n-2}$；<br>
+若第 $k$ 封信不放进第 $n$ 个信封，则相当于第 $n$ 封信放第 $k$ 个信封，第 $k$ 封信不能放在第 $n$ 个信封（重新对应禁放的信封），因此第 $k$ 封以及剩余的 $n - 2$ 封信一起错排，方案数为 $d_{n-1}$。</p>
 
-<p>不难发现一共有 \(n - 1\) 个 \(k\)，因此 \(d_n = (n - 1)(d_{n-1} + d_{n-2})\)。由错排的定义，有 \(d_1 = 0\)，\(d_2 = 1\)。</p>
+<p>不难发现一共有 $n - 1$ 个 $k$，因此 $d_n = (n - 1)(d_{n-1} + d_{n-2})$。由错排的定义，有 $d_1 = 0$，$d_2 = 1$。</p>
 
 <h3>第二类斯特林数</h3>
-<p>\(S(n,m)\) 即 \(\begin{Bmatrix} n \\ m \end{Bmatrix}\) 表示把 \(n\) 个互不相同的元素划分成 \(m\) 个非空集合的方案数，集合之间无序。</p>
+<p>$S(n,m)$ 即 $\begin{Bmatrix} n \\ m \end{Bmatrix}$ 表示把 $n$ 个互不相同的元素划分成 $m$ 个非空集合的方案数，集合之间无序。</p>
 
-<p>例如，求 \(S(3,2)\)，就是把 \(\{1,2,3\}\) 划分为 \(2\) 个无序非空集合，方案分别为 \(\{1,2\},\{3\}\) 和 \(\{1,3\},\{2\}\) 和 \(\{2,3\},\{1\}\)，因此 \(S(3,2) = 3\)。</p>
+<p>例如，求 $S(3,2)$，就是把 $\{1,2,3\}$ 划分为 $2$ 个无序非空集合，方案分别为 $\{1,2\},\{3\}$ 和 $\{1,3\},\{2\}$ 和 $\{2,3\},\{1\}$，因此 $S(3,2) = 3$。</p>
 
-<p>可以考虑利用递推求 \(S(n,m)\)，分类讨论。<br>
-若第 \(n\) 个元素单开一个集合，那么剩下 \(n - 1\) 个元素要分进 \(m - 1\) 个集合；<br>
-若第 \(n\) 个元素放进之前的集合里，则剩下 \(n - 1\) 个元素要分进 \(m\) 个集合。<br>
-因此 \(S(n,m) = S(n-1,m-1) + mS(n-1,m)\)。由其定义，易得 \(S(0,0) = 1\)，对任一 \(k &gt; 0\) 有 \(S(0,k) = S(k,0) = 0\)。</p>
+<p>可以考虑利用递推求 $S(n,m)$，分类讨论。<br>
+若第 $n$ 个元素单开一个集合，那么剩下 $n - 1$ 个元素要分进 $m - 1$ 个集合；<br>
+若第 $n$ 个元素放进之前的集合里，则剩下 $n - 1$ 个元素要分进 $m$ 个集合。<br>
+因此 $S(n,m) = S(n-1,m-1) + mS(n-1,m)$。由其定义，易得 $S(0,0) = 1$，对任一 $k &gt; 0$ 有 $S(0,k) = S(k,0) = 0$。</p>
 
 <p>一些常用的特例如下。<br>
-\(S(n,1) = 1\)（\(n \ge 1\)）；\(S(n,2) = 2^{n-1} - 1\)；\(S(n,n) = 1\)；\(S(n,n-1) = \binom{n}{2}\)（\(n \ge 1\)）。</p>
+$S(n,1) = 1$（$n \ge 1$）；$S(n,2) = 2^{n-1} - 1$；$S(n,n) = 1$；$S(n,n-1) = \binom{n}{2}$（$n \ge 1$）。</p>
 
 <h3>球放盒模型</h3>
-<p>记 \(n\) 个球要放在 \(m\) 个盒子里面。</p>
+<p>记 $n$ 个球要放在 $m$ 个盒子里面。</p>
 
 <table class="tuack-table">
   <thead>
@@ -270,43 +273,43 @@
       <td>不同</td>
       <td>不同</td>
       <td>允许</td>
-      <td>每个球有 \(m\) 种选择</td>
-      <td>\(m^n\)</td>
+      <td>每个球有 $m$ 种选择</td>
+      <td>$m^n$</td>
     </tr>
     <tr>
       <td>不同</td>
       <td>不同</td>
       <td>不允许</td>
-      <td>先分成 \(m\) 个无序集合，再排列盒子</td>
-      <td>\(m!S(n,m)\)</td>
+      <td>先分成 $m$ 个无序集合，再排列盒子</td>
+      <td>$m!S(n,m)$</td>
     </tr>
     <tr>
       <td>不同</td>
       <td>相同</td>
       <td>允许</td>
-      <td>枚举用了 \(k\) 个非空盒</td>
-      <td>\(\sum\limits_{k=0}^{m}S(n,k)\)</td>
+      <td>枚举用了 $k$ 个非空盒</td>
+      <td>$\sum\limits_{k=0}^{m}S(n,k)$</td>
     </tr>
     <tr>
       <td>不同</td>
       <td>相同</td>
       <td>不允许</td>
       <td>/</td>
-      <td>\(S(n,m)\)</td>
+      <td>$S(n,m)$</td>
     </tr>
     <tr>
       <td>相同</td>
       <td>不同</td>
       <td>允许</td>
       <td>隔板法（详见下文）</td>
-      <td>\(\binom{n+m-1}{m-1}\)</td>
+      <td>$\binom{n+m-1}{m-1}$</td>
     </tr>
     <tr>
       <td>相同</td>
       <td>不同</td>
       <td>不允许</td>
-      <td>（<strong>要求</strong> \(n \ge m\)）先每盒放 \(1\) 个，再用隔板法</td>
-      <td>\(\binom{n-1}{m-1}\)</td>
+      <td>（<strong>要求</strong> $n \ge m$）先每盒放 $1$ 个，再用隔板法</td>
+      <td>$\binom{n-1}{m-1}$</td>
     </tr>
     <tr>
       <td>相同</td>
@@ -324,25 +327,25 @@
 </table>
 
 <h3>隔板法</h3>
-<p>\(n\) 个相同球放 \(m\) 个不同盒且允许空盒，相当于把 \(n\) 个球和 \(m - 1\) 个隔板放在一行里，利用隔板的位置确定各个盒子里的球数。</p>
+<p>$n$ 个相同球放 $m$ 个不同盒且允许空盒，相当于把 $n$ 个球和 $m - 1$ 个隔板放在一行里，利用隔板的位置确定各个盒子里的球数。</p>
 
 <p><img src="https://cdn.luogu.com.cn/upload/image_hosting/m0i08rln.webp" alt="隔板法示意图"></p>
 
-<p>共有 \(n + m - 1\) 个位置，选 \(m - 1\) 个位置放隔板，方案数为 \(\binom{n + m - 1}{m - 1}\)。</p>
+<p>共有 $n + m - 1$ 个位置，选 $m - 1$ 个位置放隔板，方案数为 $\binom{n + m - 1}{m - 1}$。</p>
 
 <h3>整数拆分 DP</h3>
-<p>令 \(f_{i,j}\) 表示把 \(j\) 拆成 \(i\) 个正整数的方案数。</p>
+<p>令 $f_{i,j}$ 表示把 $j$ 拆成 $i$ 个正整数的方案数。</p>
 
 <p>仍然分类讨论：<br>
-若拆分里有 \(1\)，则可去掉一个 \(1\)，问题变为把 \(j - 1\) 拆成 \(i - 1\) 个；<br>
-否则，把所有数字全部减 \(1\)，问题变为把 \(j - i\) 拆成 \(i\) 个。</p>
+若拆分里有 $1$，则可去掉一个 $1$，问题变为把 $j - 1$ 拆成 $i - 1$ 个；<br>
+否则，把所有数字全部减 $1$，问题变为把 $j - i$ 拆成 $i$ 个。</p>
 
-<p>因此可以得到 \(f_{i,j} = f_{i-1,j-1} + f_{i,j-i}\)，易得边界为 \(f_{0,0} = 1\)。</p>
+<p>因此可以得到 $f_{i,j} = f_{i-1,j-1} + f_{i,j-i}$，易得边界为 $f_{0,0} = 1$。</p>
 
-<p>那么球相同，盒相同，不允许空盒的答案即为 \(f_{m,n}\)；球相同，盒相同，允许空盒则枚举非空盒数 \(k\)，答案为 \(\sum\limits_{k=0}^{m}f_{k,n}\)。</p>
+<p>那么球相同，盒相同，不允许空盒的答案即为 $f_{m,n}$；球相同，盒相同，允许空盒则枚举非空盒数 $k$，答案为 $\sum\limits_{k=0}^{m}f_{k,n}$。</p>
 
 <h3>容斥原理的定义</h3>
-<p>设 \(A_1, A_2, A_3, \dots, A_n\) 是有限集合，则 \(|\bigcup\limits_{i=1}^{n}A_i| = \sum\limits_{\varnothing \neq S \subseteq \{1, 2, \dots, n\}} (-1)^{|S|-1}| \bigcap\limits_{i \in S} A_i|\)。</p>
+<p>设 $A_1, A_2, A_3, \dots, A_n$ 是有限集合，则 $|\bigcup\limits_{i=1}^{n}A_i| = \sum\limits_{\varnothing \neq S \subseteq \{1, 2, \dots, n\}} (-1)^{|S|-1}| \bigcap\limits_{i \in S} A_i|$。</p>
 
 <details class="lg-collapse info">
   <summary>证明</summary>
@@ -357,31 +360,31 @@
 <h2>二项式反演</h2>
 
 <h3>二项式定理</h3>
-<p>\((a + b)^n = \sum\limits_{k=0}^{n}\binom{n}{k}a^k b^{n-k}\)。</p>
+<p>$(a + b)^n = \sum\limits_{k=0}^{n}\binom{n}{k}a^k b^{n-k}$。</p>
 
-<p>此时代入 \(a = 1, b = 1\)，有 \(2^n = \sum\limits_{k=0}^{n}\binom{n}{k}\)，即上文中组合数的性质 3。</p>
+<p>此时代入 $a = 1, b = 1$，有 $2^n = \sum\limits_{k=0}^{n}\binom{n}{k}$，即上文中组合数的性质 3。</p>
 
-<p>此时代入 \(a = -1, b = 1\)，有 \(n &gt; 0\) 时 \(0 = \sum\limits_{k=0}^{n}(-1)^k\binom{n}{k}\)，所以奇数项系数和等于偶数项系数和。当 \(n &gt; 0\) 时，由上文中组合数的性质 3 可知，奇数项系数和等于偶数项系数和等于 \(2^{n-1}\)。</p>
+<p>此时代入 $a = -1, b = 1$，有 $n &gt; 0$ 时 $0 = \sum\limits_{k=0}^{n}(-1)^k\binom{n}{k}$，所以奇数项系数和等于偶数项系数和。当 $n &gt; 0$ 时，由上文中组合数的性质 3 可知，奇数项系数和等于偶数项系数和等于 $2^{n-1}$。</p>
 
 <h3>二项式反演前置恒等式</h3>
-<p>\(\binom{n}{i}\binom{i}{j} = \binom{n}{j}\binom{n - j}{i - j}\)。</p>
+<p>$\binom{n}{i}\binom{i}{j} = \binom{n}{j}\binom{n - j}{i - j}$。</p>
 
-<p>先从 \(n\) 个元素里面选 \(i\) 个，再从 \(i\) 个元素里选 \(j\) 个，等价于先从 \(n\) 个里面选 \(j\) 个，再从剩下的 \(n - j\) 个里面选 \(i - j\) 个。</p>
+<p>先从 $n$ 个元素里面选 $i$ 个，再从 $i$ 个元素里选 $j$ 个，等价于先从 $n$ 个里面选 $j$ 个，再从剩下的 $n - j$ 个里面选 $i - j$ 个。</p>
 
 <h3>二项式反演常见形式及其组合意义</h3>
 <p>此处列举 4 种，下文中的二项式反演以第 4 种为重点。</p>
 
 <ol>
-  <li>\(g(k) = \sum\limits_{i=0}^{k}(-1)^i\binom{k}{i}f(i) \iff f(k) = \sum\limits_{i=0}^{k}(-1)^i\binom{k}{i}g(i)\)；</li>
-  <li>\(g(k) = \sum\limits_{i=0}^{k}\binom{k}{i}f(i) \iff f(k) = \sum\limits_{i=0}^{k}(-1)^{k-i}\binom{k}{i}g(i)\)；</li>
-  <li>\(g(k) = \sum\limits_{i=k}^{N}(-1)^i\binom{i}{k}f(i) \iff f(k) = \sum\limits_{i=k}^{N}(-1)^i\binom{i}{k}g(i)\)，其中 \(N\) 为给定上界；</li>
-  <li>\(g(k) = \sum\limits_{i=k}^{N}\binom{i}{k}f(i) \iff f(k) = \sum\limits_{i=k}^{N}(-1)^{i-k}\binom{i}{k}g(i)\)，其中 \(N\) 为给定上界。</li>
+  <li>$g(k) = \sum\limits_{i=0}^{k}(-1)^i\binom{k}{i}f(i) \iff f(k) = \sum\limits_{i=0}^{k}(-1)^i\binom{k}{i}g(i)$；</li>
+  <li>$g(k) = \sum\limits_{i=0}^{k}\binom{k}{i}f(i) \iff f(k) = \sum\limits_{i=0}^{k}(-1)^{k-i}\binom{k}{i}g(i)$；</li>
+  <li>$g(k) = \sum\limits_{i=k}^{N}(-1)^i\binom{i}{k}f(i) \iff f(k) = \sum\limits_{i=k}^{N}(-1)^i\binom{i}{k}g(i)$，其中 $N$ 为给定上界；</li>
+  <li>$g(k) = \sum\limits_{i=k}^{N}\binom{i}{k}f(i) \iff f(k) = \sum\limits_{i=k}^{N}(-1)^{i-k}\binom{i}{k}g(i)$，其中 $N$ 为给定上界。</li>
 </ol>
 
 <details class="lg-collapse info" open>
   <summary>第 4 种二项式反演形式的证明过程</summary>
   <div class="collapse-body">
-    <p>我们直接把 \(g\) 代进 \(f\) 里面，于是有：</p>
+    <p>我们直接把 $g$ 代进 $f$ 里面，于是有：</p>
 
     <div class="math-display">
       $$
@@ -395,7 +398,7 @@
       $$
     </div>
 
-    <p>观察到右侧的 \(\binom{j}{i}\binom{i}{k}\) 形如前面的二项式反演前置恒等式，因此：</p>
+    <p>观察到右侧的 $\binom{j}{i}\binom{i}{k}$ 形如前面的二项式反演前置恒等式，因此：</p>
 
     <div class="math-display">
       $$
@@ -403,24 +406,24 @@
       $$
     </div>
 
-    <p>然后，我们交换 \(i\) 和 \(j\) 的求和顺序。</p>
+    <p>然后，我们交换 $i$ 和 $j$ 的求和顺序。</p>
 
     <p><img src="https://cdn.luogu.com.cn/upload/image_hosting/gj4fxjpf.webp" alt="交换求和顺序示意图"></p>
 
-    <p>横着看是 \(\sum\limits_{i=k}^{N}\sum\limits_{j=i}^{N}\)，那么竖着看就是 \(\sum\limits_{j=k}^{N}\sum\limits_{i=k}^{j}\)，因此：</p>
+    <p>横着看是 $\sum\limits_{i=k}^{N}\sum\limits_{j=i}^{N}$，那么竖着看就是 $\sum\limits_{j=k}^{N}\sum\limits_{i=k}^{j}$，因此：</p>
 
     <div class="math-display">
       $$
-      f(k) = \sum_{j=k}^{N}\binom{j}{k}f(j)\color{orange}\sum_{i=k}^{j}(-1)^{i-k}\binom{j-k}{i-k}
+      f(k) = \sum_{j=k}^{N}\binom{j}{k}f(j)\textcolor{orange}{\sum_{i=k}^{j}(-1)^{i-k}\binom{j-k}{i-k}}
       $$
     </div>
 
-    <p>观察橙色部分，令 \(t = i - k\)，得到 \(\sum\limits_{t = 0}^{j-k}(-1)^{t}\binom{j-k}{t}\)。<br>
-    注意到它是 \((1-1)^{j-k}\) 应用二项式定理后的形式，因此：</p>
+    <p>观察橙色部分，令 $t = i - k$，得到 $\sum\limits_{t = 0}^{j-k}(-1)^{t}\binom{j-k}{t}$。<br>
+    注意到它是 $(1-1)^{j-k}$ 应用二项式定理后的形式，因此：</p>
 
     <div class="math-display">
       $$
-      f(k) = \sum_{j=k}^{N}\color{orange}[j - k = 0]\color{black}\binom{j}{k}f(j)
+      f(k) = \sum_{j=k}^{N}\textcolor{orange}{[j - k = 0]}\textcolor{black}{\binom{j}{k}f(j)}
       $$
     </div>
 
@@ -430,15 +433,15 @@
       $$
     </div>
 
-    <p>其中 \([\mathcal{P}]\) 是艾弗森括号，若命题 \(\mathcal{P}\) 为真则其值为 \(1\)，否则为 \(0\)。</p>
+    <p>其中 $[\mathcal{P}]$ 是艾弗森括号，若命题 $\mathcal{P}$ 为真则其值为 $1$，否则为 $0$。</p>
 
     <p>证毕。</p>
   </div>
 </details>
 
-<p>接下来，我们设 \(f(k)\) 为恰好有 \(k\) 个元素满足某性质的方案数，\(g(k)\) 为钦定 \(k\) 个元素满足该性质的方案数。</p>
+<p>接下来，我们设 $f(k)$ 为恰好有 $k$ 个元素满足某性质的方案数，$g(k)$ 为钦定 $k$ 个元素满足该性质的方案数。</p>
 
-<p>一个恰有 \(i\) 个满足某性质的方案，会被钦定 \(k\) 个的统计方式重复统计 \(\binom{i}{k}\) 次，因此 \(g(k) = \sum\limits_{i=k}^{N}\binom{i}{k}f(i)\)。我们注意到这恰好对应第 4 种二项式反演形式，因此在遇到的题目求恰 \(k\) 个满足的方案数不好下手而求钦定若干元素满足的方案数比较好做时，可以考虑二项式反演。</p>
+<p>一个恰有 $i$ 个满足某性质的方案，会被钦定 $k$ 个的统计方式重复统计 $\binom{i}{k}$ 次，因此 $g(k) = \sum\limits_{i=k}^{N}\binom{i}{k}f(i)$。我们注意到这恰好对应第 4 种二项式反演形式，因此在遇到的题目求恰 $k$ 个满足的方案数不好下手而求钦定若干元素满足的方案数比较好做时，可以考虑二项式反演。</p>
 
 <details class="lg-collapse success">
   <summary>例题 1</summary>
@@ -466,28 +469,28 @@
 <h3>数论分块（整除分块）</h3>
 <p>下面以 <a href="https://www.luogu.com.cn/problem/AT_abc230_e"><strong>ABC230E</strong> Fraction Floor Sum</a> 为例。</p>
 
-<p>考虑这样一个函数：\(f(n) = \sum\limits_{i=1}^{n}\lfloor\dfrac{n}{i}\rfloor\)。</p>
+<p>考虑这样一个函数：$f(n) = \sum\limits_{i=1}^{n}\lfloor\dfrac{n}{i}\rfloor$。</p>
 
-<p>以 \(n = 12\) 为例，</p>
+<p>以 $n = 12$ 为例，</p>
 
 <div class="math-display">
   $$
-  f(12) = 12 + 6 + 4 + 3\color{blue} + 2 + 2\color{#6495ed} + 1 + 1 + 1 + 1 + 1 + 1
+  f(12) = 12 + 6 + 4 + 3 \textcolor{blue}{+ 2 + 2} \textcolor{cyan}{+ 1 + 1 + 1 + 1 + 1 + 1}
   $$
 </div>
 
 <p>发现其中有很多重复的部分，考虑利用乘法跳过。</p>
 
-<p>记一个重复的部分左端点为 \(l\)，那么这部分的取值就是 \(\lfloor\dfrac{n}{l}\rfloor\)，其右端点 \(r\) 为 \(\lfloor\dfrac{n}{\lfloor\frac{n}{l}\rfloor}\rfloor\)，于是我们计算完这部分后可以把 \(l\) 跳到 \(r + 1\)。</p>
+<p>记一个重复的部分左端点为 $l$，那么这部分的取值就是 $\lfloor\dfrac{n}{l}\rfloor$，其右端点 $r$ 为 $\lfloor\dfrac{n}{\lfloor\frac{n}{l}\rfloor}\rfloor$，于是我们计算完这部分后可以把 $l$ 跳到 $r + 1$。</p>
 
-<p>不难发现段数是 \(O(\sqrt n)\) 的。</p>
+<p>不难发现段数是 $O(\sqrt n)$ 的。</p>
 
 <details class="lg-collapse info">
   <summary>证明</summary>
   <div class="collapse-body">
-    <p>对于 \(i \le \sqrt n\)，显然它们形成的段数不可能超过 \(\sqrt n\)。<br>
-    而对于 \(i &gt; \sqrt n\)，显然 \(\lfloor\dfrac{n}{i}\rfloor \le \sqrt n\)，即它们形成的段数不可能超过 \(\sqrt n\)。</p>
-    <p>因此段数总和不超过 \(2 \sqrt n\)，是 \(O(\sqrt n)\) 的。</p>
+    <p>对于 $i \le \sqrt n$，显然它们形成的段数不可能超过 $\sqrt n$。<br>
+    而对于 $i &gt; \sqrt n$，显然 $\lfloor\dfrac{n}{i}\rfloor \le \sqrt n$，即它们形成的段数不可能超过 $\sqrt n$。</p>
+    <p>因此段数总和不超过 $2 \sqrt n$，是 $O(\sqrt n)$ 的。</p>
   </div>
 </details>
 
@@ -495,9 +498,9 @@
   <summary>例题 1</summary>
   <div class="collapse-body">
     <p><a href="https://www.luogu.com.cn/problem/P9611"><strong>P9611</strong> [CERC2019] Zeldain Garden</a>。</p>
-    <p>简要题意：求 \([l,r]\) 中所有数字的约数个数之和，\(1 \le l \le r \le 10^{12}\)。</p>
-    <p>容易想到先差分 \([1,l - 1]\) 和 \([1,r]\)。</p>
-    <p>考虑对一个数 \(d\) 在 \([1,n]\) 中共有 \(\lfloor\dfrac{n}{d}\rfloor\) 个倍数，因此求 \([1,n]\) 中所有数字的约数个数之和也就是求 \(\sum\limits_{d=1}^{n}\lfloor\frac{n}{d}\rfloor\)，然后像上面一样数论分块即可。</p>
+    <p>简要题意：求 $[l,r]$ 中所有数字的约数个数之和，$1 \le l \le r \le 10^{12}$。</p>
+    <p>容易想到先差分 $[1,l - 1]$ 和 $[1,r]$。</p>
+    <p>考虑对一个数 $d$ 在 $[1,n]$ 中共有 $\lfloor\dfrac{n}{d}\rfloor$ 个倍数，因此求 $[1,n]$ 中所有数字的约数个数之和也就是求 $\sum\limits_{d=1}^{n}\lfloor\frac{n}{d}\rfloor$，然后像上面一样数论分块即可。</p>
   </div>
 </details>
 
@@ -505,17 +508,17 @@
   <summary>例题 2</summary>
   <div class="collapse-body">
     <p><a href="https://www.luogu.com.cn/problem/P2261"><strong>P2261</strong> [CQOI2007] 余数求和</a>。</p>
-    <p>考虑把 \(k \bmod i\) 改写为 \(k - i\lfloor\dfrac{k}{i}\rfloor\)，然后数论分块。</p>
-    <p>注意每段的取值要乘上 \(\frac{(l + r)(r - l + 1)}{2}\)，因为 \(\lfloor\dfrac{k}{i}\rfloor\) 前面还要乘上 \(i\)。</p>
-    <p>另外 \(i &gt; k\) 时 \(\lfloor\dfrac{k}{i}\rfloor = 0\)，因此要注意分块的边界。</p>
+    <p>考虑把 $k \bmod i$ 改写为 $k - i\lfloor\dfrac{k}{i}\rfloor$，然后数论分块。</p>
+    <p>注意每段的取值要乘上 $\frac{(l + r)(r - l + 1)}{2}$，因为 $\lfloor\dfrac{k}{i}\rfloor$ 前面还要乘上 $i$。</p>
+    <p>另外 $i &gt; k$ 时 $\lfloor\dfrac{k}{i}\rfloor = 0$，因此要注意分块的边界。</p>
   </div>
 </details>
 
 <h3>积性函数的定义</h3>
-<p>若函数 \(f\) 满足 \(f(1) = 1\)，且对于所有 \(\gcd(a,b) = 1\) 都有 \(f(ab) = f(a)f(b)\)，则称 \(f\) 为积性函数。</p>
+<p>若函数 $f$ 满足 $f(1) = 1$，且对于所有 $\gcd(a,b) = 1$ 都有 $f(ab) = f(a)f(b)$，则称 $f$ 为积性函数。</p>
 
 <h3>莫比乌斯函数</h3>
-<p>下文中 \(p_x\) 为互不相同的质数。</p>
+<p>下文中 $p_x$ 为互不相同的质数。</p>
 
 <p>定义莫比乌斯函数</p>
 
@@ -530,36 +533,36 @@
   $$
 </div>
 
-<p>可以通过把线性筛稍作修改来 \(O(n)\) 预处理出 \(\mu\) 值。</p>
+<p>可以通过把线性筛稍作修改来 $O(n)$ 预处理出 $\mu$ 值。</p>
 
 <details class="lg-collapse info">
   <summary>如何修改？</summary>
   <div class="collapse-body">
-    <p>首先 \(\mu(1) = 1\)。枚举 \(i\) 时，发现 \(i\) 是质数后记 \(\mu(i) = -1\)；枚举 \(p_j\) 时，若 \(i \bmod p_j = 0\)，则 \(\mu(i \times p_j) = 0\) 并 <code>break</code>；否则 \(\mu(i \times p_j) = -\mu(i)\)。</p>
+    <p>首先 $\mu(1) = 1$。枚举 $i$ 时，发现 $i$ 是质数后记 $\mu(i) = -1$；枚举 $p_j$ 时，若 $i \bmod p_j = 0$，则 $\mu(i \times p_j) = 0$ 并 <code>break</code>；否则 $\mu(i \times p_j) = -\mu(i)$。</p>
   </div>
 </details>
 
 <p>容易证明莫比乌斯函数是积性函数。</p>
 
 <h3>狄利克雷卷积的定义</h3>
-<p>对数论函数 \(f(x)\) 和 \(g(x)\)，其狄利克雷卷积即 \((f * g)(x) = \sum\limits_{d|x}f(d)g(\dfrac{x}{d}) = \sum\limits_{d|x}f(\dfrac{x}{d})g(d)\)，读作 \(f\) 卷 \(g\)。</p>
+<p>对数论函数 $f(x)$ 和 $g(x)$，其狄利克雷卷积即 $(f * g)(x) = \sum\limits_{d|x}f(d)g(\dfrac{x}{d}) = \sum\limits_{d|x}f(\dfrac{x}{d})g(d)$，读作 $f$ 卷 $g$。</p>
 
-<p>由其定义，易得狄利克雷卷积 \(*\) 满足交换律、结合律、分配律。</p>
+<p>由其定义，易得狄利克雷卷积 $*$ 满足交换律、结合律、分配律。</p>
 
 <p>下面是三个常用函数。</p>
 
 <ol>
-  <li><strong>常函数</strong> \(1(n) = 1\)；</li>
-  <li><strong>元函数</strong> \(\epsilon(n) = [n = 1] = \begin{cases}1 &amp; n = 1\\0 &amp; n &gt; 1\end{cases}\)；</li>
-  <li><strong>恒等函数</strong> \(\operatorname{id}(n) = n\)。</li>
+  <li><strong>常函数</strong> $1(n) = 1$；</li>
+  <li><strong>元函数</strong> $\epsilon(n) = [n = 1] = \begin{cases}1 &amp; n = 1\\0 &amp; n &gt; 1\end{cases}$；</li>
+  <li><strong>恒等函数</strong> $\operatorname{id}(n) = n$。</li>
 </ol>
 
 <details class="lg-collapse info" open>
-  <summary>对 \(\mu * 1 = \epsilon\) 的证明</summary>
+  <summary>对 $\mu * 1 = \epsilon$ 的证明</summary>
   <div class="collapse-body">
-    <p>易得 \((\mu * 1)(n) = \sum\limits_{d|n}\mu(d)1(\frac{n}{d}) = \sum\limits_{d|n}\mu(d)\)。</p>
+    <p>易得 $(\mu * 1)(n) = \sum\limits_{d|n}\mu(d)1(\frac{n}{d}) = \sum\limits_{d|n}\mu(d)$。</p>
 
-    <p>我们只看这 \(k\) 个质因数，从中选择若干个相乘。</p>
+    <p>我们只看这 $k$ 个质因数，从中选择若干个相乘。</p>
 
     <div class="math-display">
       $$
@@ -567,39 +570,47 @@
       $$
     </div>
 
-    <p>\(n &gt; 1\) 时，\(k \ge 1\)，因此原式等于 \(0\) 等于 \(\epsilon(n)\)；<br>
-    \(n = 1\) 时，原式等于 \(1\) 等于 \(\epsilon(1)\)。</p>
+    <p>$n &gt; 1$ 时，$k \ge 1$，因此原式等于 $0$ 等于 $\epsilon(n)$；<br>
+    $n = 1$ 时，原式等于 $1$ 等于 $\epsilon(1)$。</p>
 
-    <p>综上，对任一 \(n\) 都有 \(\mu * 1 = \epsilon\)。因此，\(\mu\) 又是狄利克雷卷积下 \(1\) 的逆元。</p>
+    <p>综上，对任一 $n$ 都有 $\mu * 1 = \epsilon$。因此，$\mu$ 又是狄利克雷卷积下 $1$ 的逆元。</p>
   </div>
 </details>
 
 <h3>莫比乌斯反演</h3>
-<p>\(g(n) = \sum\limits_{d|n}f(d) \iff f(n) = \sum\limits_{d|n}\mu(d)g(\frac{n}{d})\)。</p>
+<p>$g(n) = \sum\limits_{d|n}f(d) \iff f(n) = \sum\limits_{d|n}\mu(d)g(\frac{n}{d})$。</p>
 
 <details class="lg-collapse info">
   <summary>一个显然的证明</summary>
   <div class="collapse-body">
-    <p>\(g*\mu = f*1*\mu = f*\epsilon = f\)。</p>
+    <p>$g*\mu = f*1*\mu = f*\epsilon = f$。</p>
   </div>
 </details>
 
 </article>
 
-<!-- 博客 MathJax 配置：务必包含 color 包，否则 \color 会变红报错 -->
+<!-- KaTeX 自包含渲染：如果博客已经全局加载了 KaTeX/MathJax，可以删掉这三行 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
 <script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    packages: {'[+]': ['ams', 'color']}
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+window.addEventListener("load", function () {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "mjx-container"],
+      ignoredClasses: ["katex", "katex-display"]
+    });
   }
-};
+});
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 </body>
 </html>
